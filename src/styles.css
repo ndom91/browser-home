@@ -375,9 +375,12 @@ a:focus-visible,
   .timeline-scroll {
     padding-bottom: 50px;
   }
-  /* The page grows here instead of the panels, so the timeline needs its own height.
-     The id outweighs the base rule further down. */
-  #calendar .timeline-scroll {
+  /* The page grows here instead of the panels, so the timeline and the slide-page bodies
+     (whose pages are absolutely positioned) need their own height. The ids outweigh the
+     base rules further down. */
+  #calendar .timeline-scroll,
+  #hn .panel-body,
+  #prs .panel-body {
     flex: 1 0 auto;
     min-height: 560px;
   }
