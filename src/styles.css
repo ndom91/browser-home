@@ -981,7 +981,7 @@ a:focus-visible,
   color: var(--text);
 }
 
-/* One line: only the author shrinks, so a long login can't push checks onto an orphaned "·" line. */
+/* Keep checks, status and age on one line even when a label is long. */
 .pr-meta {
   display: flex;
   align-items: center;
@@ -994,7 +994,7 @@ a:focus-visible,
   flex: none;
 }
 
-.pr-meta > .pr-author {
+.pr-meta > :is(.pr-author, .project-badge) {
   flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
