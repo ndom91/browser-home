@@ -27,6 +27,12 @@ mcp:
       headers:
         Authorization: Bearer ${HA_TOKEN}
       enabled: false
+      # Optional globs on the server's tool names. Every tool's schema goes out with
+      # each question, so a few hundred tools can overflow a small model's context.
+      # HA names tools <llm api>__<tool>, e.g. spook__xray_path.
+      # tools:
+      #   include: ["intent__*", "light__*", "climate__*", "media_player__*"]
+      #   exclude: ["spook__*", "ha-mcp__*"]
 
 github:
   # Extra search qualifiers for the PR column, e.g. org:acme or -repo:acme/noisy.

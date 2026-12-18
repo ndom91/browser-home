@@ -103,7 +103,7 @@ launchd/ + scripts/    run at login
 - `serve.js` aborts the request when the browser disconnects, so Stop also stops the upstream call.
 - Answers render with `@tanstack/markdown` and its streaming extension. Raw HTML stays off.
 - `mcp.servers` adds MCP tools to the chat (`mcpOptions()` in `llm.ts`). Every server connects in parallel on each request. A server that fails only logs, and the rest still serve tools. Tool names are `<server>__<tool>`; the chat strips everything up to the last `__` for display.
-- HA's `/api/mcp` exposes every LLM API selected in its MCP Server integration options, write tools included.
+- HA's `/api/mcp` exposes every LLM API selected in its MCP Server integration options, write tools included. With Spook and ha-mcp that's 300+ tools and over 100k prompt tokens, which overflows a 32k-context model before it answers. `tools.include`/`tools.exclude` globs per server trim the list (`toolFilter` in `llm.ts`).
 
 ### Linear
 

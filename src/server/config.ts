@@ -28,6 +28,13 @@ const Schema = z.object({
             url: z.url(),
             headers: z.record(z.string(), z.string()).nullish(),
             enabled: z.boolean().default(true),
+            // Globs on the server's own tool names. Every tool schema rides along in each request.
+            tools: z
+              .object({
+                include: z.array(z.string()).nullish(),
+                exclude: z.array(z.string()).nullish(),
+              })
+              .nullish(),
           }),
         )
         .nullish()

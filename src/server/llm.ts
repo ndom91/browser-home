@@ -1,8 +1,9 @@
+import { matchesGlob } from "node:path"
 import tls from "node:tls"
 import type { ChatMCPOptions } from "@tanstack/ai"
 import { createMCPClient } from "@tanstack/ai-mcp"
 import { openaiCompatibleText } from "@tanstack/ai-openai/compatible"
-import { CONFIG_PATH, config } from "./config"
+import { CONFIG_PATH, type Config, config } from "./config"
 
 // The inference host uses a certificate from a private CA in the macOS keychain.
 // Node ignores the keychain by default, so trust it alongside the bundled roots.
@@ -30,6 +31,13 @@ export const systemPrompt = () =>
   `You are a concise assistant on the user's browser start page. Today is ${new Date().toDateString()}. ` +
   "Answer briefly. Use Markdown only when it helps: short lists, code blocks."
 
+type ToolGlobs = NonNullable<Config["mcp"]["servers"][number]["tools"]>
+
+const toolFilter =
+  ({ include, exclude }: ToolGlobs) =>
+  ({ name }: { name: string }) =>
+    (!include?.length || include.some((g) => matchesGlob(name, g))) && !exclude?.some((g) => matchesGlob(name, g))
+
 /** Tools from every enabled MCP server in config.yaml. Servers that fail to connect are skipped. */
 export async function mcpOptions(): Promise<ChatMCPOptions | undefined> {
   const servers = config().mcp.servers.filter((s) => s.enabled)
@@ -40,6 +48,7 @@ export async function mcpOptions(): Promise<ChatMCPOptions | undefined> {
         name: "browser-home",
         // "__" keeps two servers' same-named tools apart; the chat strips it for display.
         toolName: (tool) => `${s.name}__${tool.name}`,
+        toolFilter: s.tools ? toolFilter(s.tools) : undefined,
       }),
     ),
   )

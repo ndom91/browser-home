@@ -81,16 +81,16 @@ Press `?` for the full list. The main ones:
 
 These live in `config.yaml`, and every one is optional. Edits apply on the next page load, with no restart. `config.example.yaml` explains each one:
 
-| Setting                                    | Default                            | What it does                                                   |
-| ------------------------------------------ | ---------------------------------- | -------------------------------------------------------------- |
-| `llm.base_url`, `llm.model`, `llm.api_key` | none                               | The chat box. Hidden unless all three are set                  |
-| `mcp.servers`                              | none                               | MCP servers whose tools the chat can call, e.g. Home Assistant |
-| `linear.api_key`, `linear.workspace`       | none                               | The Linear column and PR-to-issue links. Hidden without both   |
-| `capture.dir`                              | none                               | Folder of weekly notes for quick capture. Hidden without it    |
-| `hacker_news.session_cookie`               | none                               | HN upvotes. Hidden without it                                  |
-| `greeting_name`                            | your GitHub name                   | Name in the greeting                                           |
-| `github.search_filter`                     | none                               | Extra GitHub search qualifiers, e.g. `org:acme`                |
-| `search_url`                               | `https://www.google.com/search?q=` | Search engine; the query is appended to this URL               |
+| Setting                                    | Default                            | What it does                                                                                                        |
+| ------------------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `llm.base_url`, `llm.model`, `llm.api_key` | none                               | The chat box. Hidden unless all three are set                                                                       |
+| `mcp.servers`                              | none                               | MCP servers whose tools the chat can call, e.g. Home Assistant. `tools.include`/`exclude` trim each one's tool list |
+| `linear.api_key`, `linear.workspace`       | none                               | The Linear column and PR-to-issue links. Hidden without both                                                        |
+| `capture.dir`                              | none                               | Folder of weekly notes for quick capture. Hidden without it                                                         |
+| `hacker_news.session_cookie`               | none                               | HN upvotes. Hidden without it                                                                                       |
+| `greeting_name`                            | your GitHub name                   | Name in the greeting                                                                                                |
+| `github.search_filter`                     | none                               | Extra GitHub search qualifiers, e.g. `org:acme`                                                                     |
+| `search_url`                               | `https://www.google.com/search?q=` | Search engine; the query is appended to this URL                                                                    |
 
 Set `BH_CONFIG` to keep the file somewhere other than the repo root.
 
